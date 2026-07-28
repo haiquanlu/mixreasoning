@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <em>Low-confidence windows trigger thinking mode; once confidence recovers, MixReasoning returns to concise mode.</em>
+  <em>MixReasoning switches modes by adjusting the concise LoRA strength: low-confidence windows trigger thinking mode; once confidence recovers, it returns to concise mode.</em>
 </p>
 
 ## Overview
@@ -42,7 +42,7 @@ Across AIME 2024, MATH-500, GPQA-Diamond, and GSM8K, MixReasoning reduces genera
 
 ## Installation
 
-The paper experiments use a single node with four H100 GPUs; you can change the tensor-parallel size to match your hardware.
+We recommend using a new environment with Python 3.10+.
 
 ```bash
 conda create -n mixreason python=3.10 -y
@@ -55,9 +55,9 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-MixReasoning relies on its customized vLLM submodule. Choose one installation method below.
+MixReasoning is implemented on top of a modified vLLM fork. Choose one installation method below.
 
-**Option 1: reuse the matching precompiled CUDA extensions** (recommended for x86-64 Linux):
+**Option 1: reuse the matching precompiled CUDA extensions**:
 
 ```bash
 VLLM_PRECOMPILED_WHEEL_LOCATION=https://wheels.vllm.ai/f32a5bc5058afc2fb601dcb456b581e2fefa94dd/vllm-1.0.0.dev-cp38-abi3-manylinux1_x86_64.whl \
