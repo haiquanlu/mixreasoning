@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MixReasoning dynamically switches between detailed and concise reasoning within a single response according to local reasoning difficulty.">
+    <meta name="keywords" content="MixReasoning, efficient reasoning, large reasoning models, adaptive reasoning, ICML 2026">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MixReasoning: Switching Modes to Think">
+    <meta property="og:description" content="Think deeply only where it matters. Official ICML 2026 project page.">
+    <meta property="og:url" content="https://haiquanlu.github.io/MixReasoning/">
+    <meta property="og:image" content="https://haiquanlu.github.io/MixReasoning/assets/teaser.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title>MixReasoning: Switching Modes to Think</title>
+    <link rel="canonical" href="https://haiquanlu.github.io/MixReasoning/">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#abstract">Skip to content</a>
+
+    <header class="hero">
+      <div class="hero-body">
+        <h1 class="publication-title" aria-label="MixReasoning: Switching Modes to Think">
+          <span class="animated-name" aria-hidden="true">
+            <span class="shakefont word1" style="color:#ffc5c5">M</span><span class="shakefont word2" style="color:#ecd1aa">i</span><span class="shakefont word3" style="color:#fe8e8e">x</span><span class="shakefont word4" style="color:#98d4e6">R</span><span class="shakefont word5" style="color:#c8a4dd">e</span><span class="shakefont word6" style="color:#f2cd90">a</span><span class="shakefont word1" style="color:#ffc5c5">s</span><span class="shakefont word2" style="color:#ecd1aa">o</span><span class="shakefont word3" style="color:#fe8e8e">n</span><span class="shakefont word4" style="color:#98d4e6">i</span><span class="shakefont word5" style="color:#c8a4dd">n</span><span class="shakefont word6" style="color:#f2cd90">g</span>
+          </span><span aria-hidden="true">:</span>
+          <span class="title-rest" aria-hidden="true">Switching Modes to Think</span>
+        </h1>
+
+        <div class="publication-authors" aria-label="Authors">
+          <span class="author-block">Haiquan Lu</span>,
+          <span class="author-block">Gongfan Fang</span>,
+          <span class="author-block">Xinyin Ma</span>,
+          <span class="author-block">Qi Li</span>,
+          <span class="author-block">Xinchao Wang</span>
+        </div>
+
+        <div class="publication-affiliation">National University of Singapore</div>
+        <div class="publication-venue">ICML 2026</div>
+
+        <nav class="publication-links" aria-label="Project resources">
+          <a class="resource-button" href="https://arxiv.org/abs/2510.06052" target="_blank" rel="noopener">
+            <span class="resource-icon" aria-hidden="true">▤</span>
+            <span>arXiv</span>
+          </a>
+          <a class="resource-button" href="https://github.com/haiquanlu/MixReasoning" target="_blank" rel="noopener">
+            <span class="resource-icon code-icon" aria-hidden="true">{ }</span>
+            <span>Code</span>
+          </a>
+          <a class="resource-button" href="https://huggingface.co/collections/haiquanlu/mixreasoning" target="_blank" rel="noopener">
+            <span class="resource-icon" aria-hidden="true">🤗</span>
+            <span>Hugging Face</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <section class="container is-max-desktop my-block" id="abstract">
+        <div class="abstract-column">
+          <h2 class="section-title has-text-centered">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Reasoning models enhance performance by tackling problems in a step-by-step manner,
+              decomposing them into sub-problems and exploring long chains of thought before producing
+              an answer. However, applying extended reasoning to every step introduces substantial
+              redundancy, as sub-problems vary widely in difficulty and complexity: a small number of
+              pivotal steps are genuinely challenging and decisive for the final answer, while many
+              others only involve straightforward revisions or simple computations. Therefore, a
+              natural idea is to endow reasoning models with the ability to adaptively respond to this
+              variation, rather than treating all steps with the same level of elaboration. To this end,
+              we propose MixReasoning, a framework that dynamically adjusts the depth of reasoning
+              within a single response. MixReasoning enables fine-grained mode switching by training a
+              lightweight concise LoRA adapter and controls its strength to trigger switches based on
+              reasoning difficulty estimated from sliding-window token confidence, yielding human-like
+              transitions between fast and slow reasoning. The resulting chain of thought then becomes
+              a mixture of detailed reasoning on difficult steps and concise inference on simpler ones.
+              Experiments on AIME24, MATH-500, GPQA, and GSM8K demonstrate that MixReasoning
+              shortens reasoning length by 13%-49% across benchmarks of varying difficulty, delivering
+              consistent efficiency gains while maintaining performance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container is-fullhd my-block" id="comparison">
+        <h2 class="section-title">Compare with Previous Methods</h2>
+        <figure class="figure-comparison">
+          <img src="./assets/teaser.webp" width="2019" height="795" alt="Comparison of long-to-short compression, hybrid reasoning, and MixReasoning, which switches between concise and detailed modes inside one response.">
+          <figcaption>
+            Long-to-short methods compress the entire response uniformly and may remove pivotal
+            reasoning steps, while hybrid reasoning selects one mode for the whole problem.
+            MixReasoning instead switches between concise and detailed reasoning within a single
+            response according to local uncertainty.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="container is-fullhd my-block" id="pipeline">
+        <h2 class="section-title">Pipeline</h2>
+        <figure class="figure-pipeline">
+          <a class="figure-link" href="./assets/method.webp" target="_blank" rel="noopener" aria-label="Open the MixReasoning pipeline figure at full resolution">
+            <img loading="lazy" src="./assets/method.webp" width="1852" height="578" alt="MixReasoning pipeline with LoRA strength-controlled mode switching and sliding-window confidence-based difficulty detection.">
+          </a>
+          <figcaption>
+            A concise LoRA adapter is attached to a base reasoning model, and its strength is scaled
+            during inference to interpolate between detailed and concise reasoning. Sliding-window
+            token confidence estimates local difficulty: low-confidence segments trigger thinking
+            mode with one-window rollback, while confidence recovery returns generation to concise
+            mode through a hysteresis controller.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="container is-fullhd my-block" id="confidence">
+        <h2 class="section-title">Sliding-window Token Confidence Distribution</h2>
+        <figure class="figure-confidence">
+          <a class="figure-link" href="./assets/token-confidence.webp" target="_blank" rel="noopener" aria-label="Open the token confidence distribution figure at full resolution">
+            <img loading="lazy" src="./assets/token-confidence.webp" width="2579" height="728" alt="Qwen3-8B reasoning trace colored by sliding-window confidence, with analysis, planning, verification, and calculation regions highlighted.">
+          </a>
+          <figcaption>
+            Sliding-window token confidence in Qwen3-8B outputs. Low-confidence windows concentrate
+            on analysis, planning, verification or reflection, and key calculations, whereas
+            high-confidence regions largely correspond to routine execution, summarization, and
+            straightforward logical follow-through.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="container is-fullhd my-block" id="experiments">
+        <h2 class="section-title">Main Experiments</h2>
+        <div class="content has-text-justified">
+          <p>
+            We compare MixReasoning with the original reasoning models and fixed concise modes on
+            AIME 2024, GPQA-Diamond, MATH-500, and GSM8K. All results report mean Pass@1 and average
+            generated tokens over five independent runs.
+          </p>
+        </div>
+        <figure class="figure-experiments">
+          <a class="figure-link" href="./assets/main-experiments.webp" target="_blank" rel="noopener" aria-label="Open the main experiment table at full resolution">
+            <img loading="lazy" src="./assets/main-experiments.webp" width="1570" height="680" alt="Main experiment table comparing original, fixed concise, and MixReasoning results across four model backbones and four reasoning benchmarks.">
+          </a>
+          <figcaption>
+            Across four reasoning backbones, MixReasoning consistently reduces generation length
+            while matching or improving average Pass@1. The paper reports average token reductions
+            of 23%-28%, with benchmark-level reductions ranging from 13%-49%.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="container is-fullhd my-block" id="ablation">
+        <h2 class="section-title">Ablation Study</h2>
+        <figure>
+          <a class="figure-link" href="./assets/ablation.webp" target="_blank" rel="noopener" aria-label="Open the ablation study figure at full resolution">
+            <img loading="lazy" src="./assets/ablation.webp" width="1669" height="361" alt="Ablation plots for token confidence smoothing, switching thresholds, and sliding-window size on Qwen3-8B and MATH-500.">
+          </a>
+          <figcaption>
+            Ablation of MixReasoning switching hyperparameters on Qwen3-8B and MATH-500. Increasing
+            the low threshold allocates more tokens to thinking mode and provides a controllable
+            accuracy-efficiency trade-off. Sliding-window averaging is substantially more stable
+            than single-token confidence, with a window size of 16 used in the main experiments.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="container is-fullhd my-block" id="acceleration">
+        <h2 class="section-title">Acceleration</h2>
+        <figure class="figure-acceleration">
+          <a class="figure-link" href="./assets/latency.webp" target="_blank" rel="noopener" aria-label="Open the acceleration figure at full resolution">
+            <img loading="lazy" src="./assets/latency.webp" width="1212" height="771" alt="End-to-end latency comparison between the Qwen3-8B base model and MixReasoning on four benchmarks.">
+          </a>
+          <figcaption>
+            End-to-end latency of Qwen3-8B on AIME24, GPQA-Diamond, MATH-500, and GSM8K, measured
+            with vLLM and averaged over five runs. Despite mode-switching operations, MixReasoning
+            consistently reduces latency because the savings from shorter generation outweigh the
+            small KV-cache prefill overhead.
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <section class="bibtex-section" id="bibtex">
+      <div class="container is-max-widescreen content">
+        <h2 class="section-title">BibTeX</h2>
+        <pre><code>@inproceedings{lu2026mixreasoning,
+  title     = {MixReasoning: Switching Modes to Think},
+  author    = {Lu, Haiquan and Fang, Gongfan and Ma, Xinyin and Li, Qi and Wang, Xinchao},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>MixReasoning · ICML 2026</p>
+    </footer>
+  </body>
+</html>
